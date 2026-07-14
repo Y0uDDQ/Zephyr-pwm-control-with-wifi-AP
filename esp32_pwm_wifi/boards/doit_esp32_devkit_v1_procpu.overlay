@@ -1,0 +1,35 @@
+#include <zephyr/dt-bindings/pinctrl/esp32-pinctrl.h>
+
+&pinctrl {
+    ledc0_default: ledc0_default {
+        group1 {
+            pinmux = <LEDC_CH0_GPIO2>;
+            output-enable;
+        };
+    };
+};
+
+&ledc0 {
+    status = "okay";
+    pinctrl-0 = <&ledc0_default>;
+    pinctrl-names = "default";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    channel0@0 {
+        reg = <0x0>;
+        timer = <0>;
+    };
+};
+
+/ {
+    pwmleds {
+        compatible = "pwm-leds";
+        pwm_led0: pwm_led0 {
+            pwms = <&ledc0 0 PWM_MSEC(1) PWM_POLARITY_NORMAL>;
+        };
+    };
+    aliases {
+        pwm-led0 = &pwm_led0;
+    };
+};
